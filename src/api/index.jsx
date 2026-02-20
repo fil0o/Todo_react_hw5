@@ -1,0 +1,1 @@
+export { addCommentToDB } from './addCommentToDB';
