@@ -1,22 +1,21 @@
 import style from './TodoItem.module.css';
 
-export const TodoItem = ({ todo }) => {
-	const itemClass = `${style.item} ${todo.completed ? style.completed : ''}`;
-
-	return (
-		<li className={itemClass}>
-			<input type="checkbox" checked={todo.completed} readOnly />
-			<span className={style.text}>{todo.title}</span>
-
-			{/* <button
-				className={style.deleteButton}
-				onClick={(e) => {
-					e.stopPropagation();
-					onDelete(todo.id);
-				}}
+export const TodoItem = ({ id, title, onUpdate, onDelete }) => (
+	<li className={style.item}>
+		<span className={style.title}>{title}</span>
+		<div className={style.actions}>
+			<button
+				className={`${style.button} ${style.updateButton}`}
+				onClick={() => onUpdate(id, title)}
 			>
-				X
-			</button> */}
-		</li>
-	);
-};
+				✎
+			</button>
+			<button
+				className={`${style.button} ${style.deleteButton}`}
+				onClick={() => onDelete(id)}
+			>
+				✖
+			</button>
+		</div>
+	</li>
+);
