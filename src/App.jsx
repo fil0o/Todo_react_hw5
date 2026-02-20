@@ -7,12 +7,17 @@ import {
 	useDeleteTodo,
 	useUpdateTodo,
 	useFilteredTodos,
+	useDebounce,
+	useToggleTodo,
 } from './hooks';
 
 const App = () => {
 	// Стейты управления UI
-	const [searchQuery, setSearchQuery] = useState('');
+	const [searchQuery, setSearchQuery] = useState(''); // Быстрый стейт для инпута
 	const [isSorted, setIsSorted] = useState(false);
+
+	// Замедленная версия поискового запроса
+	const debouncedSearchQuery = useDebounce(searchQuery, 300);
 
 	// Логика данных
 	const { todos, setTodos, isLoading } = useGetTodos();
@@ -21,9 +26,10 @@ const App = () => {
 	const { addTodo } = useAddTodo(setTodos);
 	const { deleteTodo } = useDeleteTodo(setTodos);
 	const { updateTodo } = useUpdateTodo(setTodos);
+	const { toggleTodo } = useToggleTodo(setTodos);
 
 	// Логика отображения (фильтрация и сортировка)
-	const finalTodos = useFilteredTodos(todos, searchQuery, isSorted);
+	const finalTodos = useFilteredTodos(todos, debouncedSearchQuery, isSorted);
 
 	return (
 		<div className={styles.wrapper}>
@@ -44,6 +50,7 @@ const App = () => {
 						todos={finalTodos}
 						onUpdate={updateTodo}
 						onDelete={deleteTodo}
+						onToggle={toggleTodo}
 					/>
 				)}
 			</div>
