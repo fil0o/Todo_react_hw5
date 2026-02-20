@@ -16,11 +16,10 @@
 .sorted {
 	display: flex;
 	align-items: center;
-	gap: 5px;
 }
 
 .button {
-	padding: 10px 20px;
+	padding: 20px;
 	background-color: #007bff;
 	color: white;
 	border: none;
