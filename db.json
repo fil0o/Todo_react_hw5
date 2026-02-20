@@ -1,0 +1,19 @@
+{
+	"todos": [
+		{
+			"id": 1,
+			"title": "Купить молоко",
+			"completed": false
+		},
+		{
+			"id": 2,
+			"title": "Позвонить маме",
+			"completed": true
+		},
+		{
+			"id": 3,
+			"title": "Сделать домашнее задание",
+			"completed": false
+		}
+	]
+}
