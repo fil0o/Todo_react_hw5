@@ -37,4 +37,5 @@
 .text {
 	flex-grow: 1;
 	padding-top: 10px;
+	margin-left: 10px;
 }

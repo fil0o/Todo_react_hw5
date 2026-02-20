@@ -10,7 +10,7 @@ const App = () => {
 		const fetchTodos = async () => {
 			try {
 				const response = await fetch(
-					'https://jsonplaceholder.typicode.com/todos?_limit=10',
+					'https://jsonplaceholder.typicode.com/todos?_limit=30',
 				);
 				const data = await response.json();
 				setTodos(data);
@@ -50,7 +50,7 @@ const App = () => {
 		<div className={styles.wrapper}>
 			<div className={styles.container}>
 				<h1 className={styles.title}>Список дел</h1>
-				{loading && <p>Загрузка данных...</p>}
+				{loading && <div className={styles.loader}></div>}
 
 				<TodoForm onAdd={addTodo} />
 
