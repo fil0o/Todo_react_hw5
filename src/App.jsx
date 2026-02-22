@@ -8,7 +8,6 @@ import {
 	useUpdateTodo,
 	useFilteredTodos,
 	useDebounce,
-	useToggleTodo,
 } from './hooks';
 
 const App = () => {
@@ -20,13 +19,12 @@ const App = () => {
 	const debouncedSearchQuery = useDebounce(searchQuery, 300);
 
 	// Логика данных
-	const { todos, setTodos, isLoading } = useGetTodos();
+	const { todos, isLoading } = useGetTodos();
 
 	// Логика действий (передача доступа к setTodos)
-	const { addTodo } = useAddTodo(setTodos);
-	const { deleteTodo } = useDeleteTodo(setTodos);
-	const { updateTodo } = useUpdateTodo(setTodos);
-	const { toggleTodo } = useToggleTodo(setTodos);
+	const { addTodo } = useAddTodo();
+	const { deleteTodo } = useDeleteTodo();
+	const { updateTodo, toogleTodo } = useUpdateTodo();
 
 	// Логика отображения (фильтрация и сортировка)
 	const finalTodos = useFilteredTodos(todos, debouncedSearchQuery, isSorted);
@@ -50,7 +48,7 @@ const App = () => {
 						todos={finalTodos}
 						onUpdate={updateTodo}
 						onDelete={deleteTodo}
-						onToggle={toggleTodo}
+						onToggle={toogleTodo}
 					/>
 				)}
 			</div>

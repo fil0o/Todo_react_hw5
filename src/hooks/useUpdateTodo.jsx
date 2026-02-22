@@ -1,5 +1,5 @@
 import { ref, update } from 'firebase/database';
-import { db } from '../firebase';
+import { db } from '../firebase-config';
 
 export const useUpdateTodo = () => {
 	const updateTodo = async (id, oldTitle) => {

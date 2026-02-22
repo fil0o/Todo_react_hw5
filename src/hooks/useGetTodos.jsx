@@ -27,5 +27,5 @@ export const useGetTodos = () => {
 		});
 	}, []);
 
-	return { todos, setTodos, isLoading };
+	return { todos, isLoading };
 };
