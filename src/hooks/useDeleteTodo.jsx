@@ -1,7 +1,10 @@
-export const useDeleteTodo = (setTodos) => {
+import { ref, remove } from 'firebase/database';
+import { db } from '../firebase';
+
+export const useDeleteTodo = () => {
 	const deleteTodo = async (id) => {
-		await fetch(`http://localhost:3005/todos/${id}`, { method: 'DELETE' });
-		setTodos((prev) => prev.filter((t) => t.id !== id));
+		const todoRef = ref(db, `todos/${id}`);
+		await remove(todoRef);
 	};
 	return { deleteTodo };
 };
